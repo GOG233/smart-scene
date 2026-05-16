@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能场景编排助手 - 应用</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="logo">🏠 智能场景助手</a>
+      </div>
+
+      <!-- Devices -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">我的设备</h3>
+        <div class="device-list">
+          <div class="device-item" data-device="light">
+            <span class="device-icon">💡</span>
+            <div class="device-info">
+              <span class="device-name">客厅灯</span>
+              <span class="device-status on">已开启 · 80%</span>
+            </div>
+            <button class="device-toggle on" onclick="toggleDevice(this)">ON</button>
+          </div>
+          <div class="device-item" data-device="ac">
+            <span class="device-icon">❄️</span>
+            <div class="device-info">
+              <span class="device-name">空调</span>
+              <span class="device-status on">制冷 · 26°C</span>
+            </div>
+            <button class="device-toggle on" onclick="toggleDevice(this)">ON</button>
+          </div>
+          <div class="device-item" data-device="curtain">
+            <span class="device-icon">🪟</span>
+            <div class="device-info">
+              <span class="device-name">窗帘</span>
+              <span class="device-status off">已关闭</span>
+            </div>
+            <button class="device-toggle" onclick="toggleDevice(this)">OFF</button>
+          </div>
+          <div class="device-item" data-device="speaker">
+            <span class="device-icon">🔊</span>
+            <div class="device-info">
+              <span class="device-name">音箱</span>
+              <span class="device-status off">待机</span>
+            </div>
+            <button class="device-toggle" onclick="toggleDevice(this)">OFF</button>
+          </div>
+          <div class="device-item" data-device="sensor">
+            <span class="device-icon">🌡️</span>
+            <div class="device-info">
+              <span class="device-name">温湿度计</span>
+              <span class="device-status on">28°C · 65%</span>
+            </div>
+          </div>
+          <div class="device-item" data-device="camera">
+            <span class="device-icon">📹</span>
+            <div class="device-info">
+              <span class="device-name">摄像头</span>
+              <span class="device-status on">监控中</span>
+            </div>
+            <button class="device-toggle on" onclick="toggleDevice(this)">ON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenes -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">我的场景</h3>
+        <div class="scene-list">
+          <div class="scene-item active">
+            <span>🌅 晨间模式</span>
+            <span class="scene-time">每天 07:00</span>
+          </div>
+          <div class="scene-item">
+            <span>🌙 睡眠模式</span>
+            <span class="scene-time">每天 22:30</span>
+          </div>
+          <div class="scene-item">
+            <span>🎬 观影模式</span>
+            <span class="scene-time">手动触发</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat -->
+    <main class="chat-main">
+      <div class="chat-header">
+        <h2>💬 AI 场景编排</h2>
+        <span class="chat-status">在线</span>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg ai-msg">
+          <span class="chat-label">AI 助手</span>
+          你好！我是你的智能家居 AI 管家 👋<br><br>
+          你可以用自然语言告诉我你想要什么样的智能场景，比如：<br>
+          • "帮我设置一个回家模式"<br>
+          • "每天晚上10点关灯关窗帘"<br>
+          • "温度超过30度自动开空调"<br><br>
+          说说你的需求吧！
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="quick-actions">
+          <button onclick="sendQuick('打开客厅灯')">💡 开灯</button>
+          <button onclick="sendQuick('空调调到24度')">❄️ 调空调</button>
+          <button onclick="sendQuick('打开窗帘')">🪟 开窗帘</button>
+          <button onclick="sendQuick('设置回家模式')">🏠 回家模式</button>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="描述你想要的智能场景..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="btn btn-primary" onclick="sendMessage()">发送</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
